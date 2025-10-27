@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎃 Películas de Terror - Halloween Edition</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --halloween-orange: #ff6b35;
+            --halloween-purple: #5c2a9d;
+            --halloween-dark: #1a1a2e;
+            --halloween-blood: #8b0000;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--halloween-dark) 0%, #16213e 100%);
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--halloween-orange) !important;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--halloween-orange);
+            border-radius: 25px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--halloween-purple);
+            box-shadow: 0 0 15px rgba(92, 42, 157, 0.5);
+            color: white;
+        }
+
+        .filter-section {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--halloween-orange);
+        }
+
+        .btn-filter {
+            background: var(--halloween-purple);
+            color: white;
+            border: none;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filter:hover {
+            background: var(--halloween-orange);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-filter.active {
+            background: var(--halloween-orange);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+        }
+
+        .movie-card {
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--halloween-orange);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .movie-title {
+            color: var(--halloween-orange);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .movie-year {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .movie-rating {
+            color: gold;
+            font-size: 1.1rem;
+        }
+
+        .genre-badge {
+            background: var(--halloween-purple);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .detail-view {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .detail-poster {
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            width: 100%;
+        }
+
+        .back-btn {
+            background: var(--halloween-blood);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--halloween-orange);
+            transform: scale(1.05);
+        }
+
+        .comment-section {
+            background: rgba(92, 42, 157, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .comment-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--halloween-purple);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .comment-author {
+            color: var(--halloween-orange);
+            font-weight: bold;
+        }
+
+        .add-comment-btn {
+            background: var(--halloween-orange);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .add-comment-btn:hover {
+            background: var(--halloween-purple);
+            transform: scale(1.05);
+        }
+
+        .pumpkin-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5rem;
+            color: var(--halloween-orange);
+        }
+
+        @media (max-width: 576px) {
+            .movie-poster {
+                height: 300px;
+            }
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand pumpkin-animation" href="#">
+                <i class="fas fa-ghost"></i> Películas de Terror 🎃
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="homeLink">Inicio</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+       
+        <div id="mainView">
+            
+            <div class="row mb-4">
+                <div class="col-12">
+                    <input type="text" id="searchInput" class="form-control search-bar" placeholder="🔍 Buscar películas de terror...">
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h5 class="mb-3"><i class="fas fa-filter"></i> Filtros</h5>
+                <div class="row">
+                    <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label">Género:</label>
+                        <div>
+                            <button class="btn btn-filter btn-sm" data-genre="todos">Todos</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Terror">Terror</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Suspense">Suspense</button>
+                            <button class="btn btn-filter btn-sm" data-genre="Sobrenatural">Sobrenatural</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12 mb-3">
+                        <label class="form-label">Año:</label>
+                        <div>
+                            <button class="btn btn-filter btn-sm" data-year="todos">Todos</button>
+                            <button class="btn btn-filter btn-sm" data-year="2020s">2020-2024</button>
+                            <button class="btn btn-filter btn-sm" data-year="2010s">2010-2019</button>
+                            <button class="btn btn-filter btn-sm" data-year="classics">Clásicos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" id="movieGrid">
+            </div>
+        </div>
+
+        <div id="detailView" style="display: none;">
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const movies = [
+            {
+                id: 1,
+                title: "El Conjuro",
+                year: 2013,
+                genre: ["Terror", "Sobrenatural"],
+                rating: 4.5,
+                poster: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=400",
+                synopsis: "Los investigadores paranormales Ed y Lorraine Warren trabajan para ayudar a una familia aterrorizada por una presencia oscura en su granja. Obligados a enfrentarse a una poderosa entidad demoníaca, los Warren se encuentran atrapados en el caso más terrorífico de sus vidas.",
+                actors: ["Vera Farmiga", "Patrick Wilson", "Lili Taylor"],
+                director: "James Wan",
+                duration: "112 min"
+            },
+            {
+                id: 2,
+                title: "Hereditary",
+                year: 2018,
+                genre: ["Terror", "Suspense"],
+                rating: 4.7,
+                poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400",
+                synopsis: "Cuando la matriarca de la familia Graham fallece, su hija y sus nietos comienzan a desentrañar secretos crípticos sobre sus ancestros. Mientras descubren más sobre el legado de su familia, se ven atormentados por sucesos siniestros.",
+                actors: ["Toni Collette", "Alex Wolff", "Milly Shapiro"],
+                director: "Ari Aster",
+                duration: "127 min"
+            },
+            {
+                id: 3,
+                title: "Halloween",
+                year: 2018,
+                genre: ["Terror", "Suspense"],
+                rating: 4.3,
+                poster: "https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400",
+                synopsis: "Cuarenta años después de que Michael Myers aterrorizara a Laurie Strode en la noche de Halloween, regresa una vez más para continuar su persecución. Laurie ha pasado décadas preparándose para su regreso.",
+                actors: ["Jamie Lee Curtis", "Judy Greer", "Andi Matichak"],
+                director: "David Gordon Green",
+                duration: "106 min"
+            },
+            {
+                id: 4,
+                title: "El Resplandor",
+                year: 1980,
+                genre: ["Terror", "Suspense"],
+                rating: 5.0,
+                poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400",
+                synopsis: "Jack Torrance acepta un trabajo como cuidador de invierno en el Hotel Overlook. Con su familia aislada en el hotel, fuerzas siniestras comienzan a afectar su cordura, poniendo en peligro a su esposa e hijo.",
+                actors: ["Jack Nicholson", "Shelley Duvall", "Danny Lloyd"],
+                director: "Stanley Kubrick",
+                duration: "146 min"
+            },
+            {
+                id: 5,
+                title: "Un Lugar En Silencio",
+                year: 2018,
+                genre: ["Terror", "Suspense"],
+                rating: 4.6,
+                poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400",
+                synopsis: "En un mundo post-apocalíptico, una familia debe vivir en silencio mientras se esconde de criaturas que cazan por el sonido. La madre está a punto de dar a luz, lo que presenta un desafío mortal.",
+                actors: ["Emily Blunt", "John Krasinski", "Millicent Simmonds"],
+                director: "John Krasinski",
+                duration: "90 min"
+            },
+            {
+                id: 6,
+                title: "Midsommar",
+                year: 2019,
+                genre: ["Terror", "Suspense"],
+                rating: 4.4,
+                poster: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+                synopsis: "Una pareja viaja a Suecia para visitar un festival rural que ocurre una vez cada 90 años. Lo que comienza como unas vacaciones idílicas se convierte en una pesadilla cuando se ven envueltos en los rituales perturbadores de una comunidad pagana.",
+                actors: ["Florence Pugh", "Jack Reynor", "William Jackson Harper"],
+                director: "Ari Aster",
+                duration: "148 min"
+            },
+            {
+                id: 7,
+                title: "La Bruja",
+                year: 2015,
+                genre: ["Terror", "Sobrenatural"],
+                rating: 4.5,
+                poster: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400",
+                synopsis: "En la Nueva Inglaterra de 1630, una familia puritana es desterrada de su colonia. Cuando su hijo recién nacido desaparece y sus cultivos fallan, la familia comienza a desmoronarse por la paranoia y la acusación.",
+                actors: ["Anya Taylor-Joy", "Ralph Ineson", "Kate Dickie"],
+                director: "Robert Eggers",
+                duration: "92 min"
+            },
+            {
+                id: 8,
+                title: "Scream",
+                year: 2022,
+                genre: ["Terror", "Suspense"],
+                rating: 4.2,
+                poster: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400",
+                synopsis: "Veinticinco años después de que una serie de brutales asesinatos sacudiera la tranquila ciudad de Woodsboro, un nuevo asesino se pone la máscara de Ghostface y comienza a atacar a un grupo de adolescentes.",
+                actors: ["Melissa Barrera", "Jenna Ortega", "Courteney Cox"],
+                director: "Matt Bettinelli-Olpin",
+                duration: "114 min"
+            }
+        ];
+
+        let filteredMovies = [...movies];
+        let currentFilters = { genre: 'todos', year: 'todos' };
+
+       
+        function renderMovies(moviesToRender) {
+            const grid = document.getElementById('movieGrid');
+            grid.innerHTML = '';
+
+            if (moviesToRender.length === 0) {
+                grid.innerHTML = '<div class="col-12 loading">🎃 No se encontraron películas</div>';
+                return;
+            }
+
+            moviesToRender.forEach(movie => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-3 col-md-4 col-sm-6 col-12 mb-4';
+                
+                col.innerHTML = `
+                    <div class="movie-card" onclick="showDetail(${movie.id})">
+                        <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                        <div class="movie-info">
+                            <h5 class="movie-title">${movie.title}</h5>
+                            <p class="movie-year">${movie.year}</p>
+                            <div class="movie-rating">
+                                ${'⭐'.repeat(Math.floor(movie.rating))}
+                            </div>
+                            <div class="mt-2">
+                                ${movie.genre.map(g => `<span class="genre-badge">${g}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(col);
+            });
+        }
+
+        function filterMovies() {
+            filteredMovies = movies.filter(movie => {
+                let matchGenre = currentFilters.genre === 'todos' || 
+                                movie.genre.includes(currentFilters.genre);
+                
+                let matchYear = currentFilters.year === 'todos';
+                if (currentFilters.year === '2020s') {
+                    matchYear = movie.year >= 2020 && movie.year <= 2024;
+                } else if (currentFilters.year === '2010s') {
+                    matchYear = movie.year >= 2010 && movie.year <= 2019;
+                } else if (currentFilters.year === 'classics') {
+                    matchYear = movie.year < 2010;
+                }
+                
+                return matchGenre && matchYear;
+            });
+            
+            renderMovies(filteredMovies);
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const searchResults = filteredMovies.filter(movie => 
+                movie.title.toLowerCase().includes(searchTerm) ||
+                movie.actors.some(actor => actor.toLowerCase().includes(searchTerm))
+            );
+            renderMovies(searchResults);
+        });
+
+        // Event listeners para filtros
+        document.querySelectorAll('[data-genre]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('[data-genre]').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilters.genre = e.target.dataset.genre;
+                filterMovies();
+            });
+        });
+
+        document.querySelectorAll('[data-year]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('[data-year]').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilters.year = e.target.dataset.year;
+                filterMovies();
+            });
+        });
+
+        // Mostrar detalle de película
+        function showDetail(movieId) {
+            const movie = movies.find(m => m.id === movieId);
+            const detailView = document.getElementById('detailView');
+            const mainView = document.getElementById('mainView');
+            
+            detailView.innerHTML = `
+                <button class="back-btn mb-4" onclick="showMain()">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                
+                <div class="detail-view">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-5 col-12 mb-4">
+                            <img src="${movie.poster}" alt="${movie.title}" class="detail-poster">
+                        </div>
+                        <div class="col-lg-8 col-md-7 col-12">
+                            <h1 class="movie-title">${movie.title}</h1>
+                            <p class="movie-year"><i class="fas fa-calendar"></i> ${movie.year}</p>
+                            <div class="movie-rating mb-3">
+                                ${'⭐'.repeat(Math.floor(movie.rating))} ${movie.rating}/5
+                            </div>
+                            <div class="mb-3">
+                                ${movie.genre.map(g => `<span class="genre-badge">${g}</span>`).join('')}
+                            </div>
+                            
+                            <h4 class="mt-4" style="color: var(--halloween-orange);">📖 Sinopsis</h4>
+                            <p>${movie.synopsis}</p>
+                            
+                            <h4 class="mt-4" style="color: var(--halloween-orange);">🎬 Detalles</h4>
+                            <p><strong>Director:</strong> ${movie.director}</p>
+                            <p><strong>Duración:</strong> ${movie.duration}</p>
+                            
+                            <h4 class="mt-4" style="color: var(--halloween-orange);">🎭 Actores</h4>
+                            <p>${movie.actors.join(', ')}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sistema de Comentarios -->
+                    <div class="comment-section">
+                        <h4 style="color: var(--halloween-orange);">💬 Comentarios</h4>
+                        
+                        <div class="mb-4">
+                            <textarea class="form-control search-bar mb-2" id="commentText" rows="3" placeholder="Escribe tu comentario..."></textarea>
+                            <input type="text" class="form-control search-bar mb-2" id="commentAuthor" placeholder="Tu nombre">
+                            <button class="add-comment-btn" onclick="addComment(${movie.id})">
+                                <i class="fas fa-paper-plane"></i> Publicar Comentario
+                            </button>
+                        </div>
+                        
+                        <div id="commentsList-${movie.id}">
+                            <div class="comment-box">
+                                <p class="comment-author">👻 Usuario Fantasma</p>
+                                <p>¡Esta película me dio pesadillas! Perfecta para Halloween 🎃</p>
+                                <small style="color: #888;">Hace 2 días</small>
+                            </div>
+                            <div class="comment-box">
+                                <p class="comment-author">🧛 Amante del Terror</p>
+                                <p>Una obra maestra del género. La atmósfera es increíble.</p>
+                                <small style="color: #888;">Hace 5 días</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            mainView.style.display = 'none';
+            detailView.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Volver a la vista principal
+        function showMain() {
+            document.getElementById('mainView').style.display = 'block';
+            document.getElementById('detailView').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // Agregar comentario
+        function addComment(movieId) {
+            const commentText = document.getElementById('commentText').value;
+            const commentAuthor = document.getElementById('commentAuthor').value;
+            
+            if (!commentText || !commentAuthor) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const commentsList = document.getElementById(`commentsList-${movieId}`);
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-box';
+            newComment.innerHTML = `
+                <p class="comment-author">🎃 ${commentAuthor}</p>
+                <p>${commentText}</p>
+                <small style="color: #888;">Justo ahora</small>
+            `;
+            
+            commentsList.insertBefore(newComment, commentsList.firstChild);
+            
+            document.getElementById('commentText').value = '';
+            document.getElementById('commentAuthor').value = '';
+            
+            alert('¡Comentario publicado! 👻');
+        }
+
+        // Link de inicio
+        document.getElementById('homeLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showMain();
+        });
+
+        // Inicializar
+        renderMovies(movies);
+        document.querySelector('[data-genre="todos"]').classList.add('active');
+        document.querySelector('[data-year="todos"]').classList.add('active');
+    </script>
+</body>
+</html>
